@@ -99,7 +99,7 @@
 
 /* ---- 5. Phones: second space pass ---- */
 @media (max-width: 768px) {
-  .enquiry-wrap { padding: 8px 20px 4px; }
+  .enquiry-wrap { padding: 16px 20px 8px; }
   .hero { padding-top: 52px; padding-bottom: 20px; }
   #ias-logo { padding-top: 12px; padding-bottom: 4px; }
   .hero-copy { margin-top: 10px; }
