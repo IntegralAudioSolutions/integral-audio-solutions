@@ -108,7 +108,7 @@
   #ias-logo { padding-top: 12px; padding-bottom: 4px; }
   .hero-copy { margin-top: 10px; }
   .hero-tagline { font-size: 10px; letter-spacing: 2.5px; white-space: nowrap; margin-bottom: 10px; }
-  .hero-headline { font-size: min(4.5vw, 20px); letter-spacing: 1px; margin-bottom: 14px; text-wrap: balance; }
+  .hero-headline { font-size: min(4.5vw, 20px); letter-spacing: 1px; margin-bottom: 28px; text-wrap: balance; }
   .hero-body { margin-bottom: 0; }
   .about-band #about { padding-top: 24px; }
   .section-divider { margin-bottom: 18px; }
