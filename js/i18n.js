@@ -17,12 +17,26 @@
    ===================================================== */
 (function () {
   'use strict';
-  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', 'pt-BR': 'Português (Brasil)', nl: 'Nederlands', sv: 'Svenska', fi: 'Suomi', pl: 'Polski', tr: 'Türkçe', uk: 'Українська' };
+  /* font = extra Google Font for scripts Orbitron can't draw; rtl = reads right to left */
+  var LANGS = {
+    en: { name: 'English' }, de: { name: 'Deutsch' }, fr: { name: 'Français' }, es: { name: 'Español' },
+    it: { name: 'Italiano' }, 'pt-BR': { name: 'Português (Brasil)' }, nl: { name: 'Nederlands' },
+    sv: { name: 'Svenska' }, fi: { name: 'Suomi' }, pl: { name: 'Polski' }, tr: { name: 'Türkçe' },
+    uk: { name: 'Українська' },
+    ja: { name: '日本語', font: 'Noto Sans JP' }, ko: { name: '한국어', font: 'Noto Sans KR' },
+    'zh-CN': { name: '简体中文', font: 'Noto Sans SC' }, 'zh-TW': { name: '繁體中文', font: 'Noto Sans TC' },
+    hi: { name: 'हिन्दी', font: 'Noto Sans Devanagari' },
+    he: { name: 'עברית', font: 'Noto Sans Hebrew', rtl: true },
+    ar: { name: 'العربية', font: 'Noto Sans Arabic', rtl: true }
+  };
   var root = new URL('..', document.currentScript.src).href;   /* works from / and /pages/ */
 
   function match(tag) {
-    var base = String(tag || '').toLowerCase().split('-')[0];
-    if (base === 'pt') base = 'pt-BR';
+    var t = String(tag || '').toLowerCase();
+    var base = t.split('-')[0];
+    if (base === 'zh') return /-(tw|hk|mo|hant)/.test(t) ? 'zh-TW' : 'zh-CN';
+    if (base === 'pt') return 'pt-BR';
+    if (base === 'iw') return 'he';   /* old code for Hebrew */
     return LANGS[base] ? base : null;
   }
   function saved() { try { return localStorage.getItem('iasLang'); } catch (e) { return null; } }
@@ -46,10 +60,10 @@
     box.className = 'lang-capsule';
     box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
       '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>' +
-      '<span>' + lang.split('-')[0].toUpperCase() + '</span><select aria-label="Language"></select>';
+      '<span>' + (lang === 'zh-TW' ? 'TW' : lang.split('-')[0].toUpperCase()) + '</span><select aria-label="Language"></select>';
     var sel = box.querySelector('select');
     Object.keys(LANGS).forEach(function (code) {
-      sel.add(new Option(LANGS[code], code, false, code === lang));
+      sel.add(new Option(LANGS[code].name, code, false, code === lang));
     });
     sel.addEventListener('change', function () {
       save(sel.value);
@@ -95,12 +109,22 @@
   ready.then(capsule);
   if (lang === 'en') return;
 
+  var font = LANGS[lang].font;
+  if (font) {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=' + font.replace(/ /g, '+') + ':wght@400;600;700&display=swap';
+    document.head.appendChild(link);
+    html.style.setProperty('--lang-font', "'" + font + "'");
+    html.classList.add('lang-script');
+  }
   html.classList.add('i18n-wait');          /* hide briefly so English doesn't flash */
   setTimeout(show, 1500);
   Promise.all([get('en'), get(lang), ready]).then(function (all) {
     var map = {};
     Object.keys(all[0]).forEach(function (id) { if (all[1][id]) map[all[0][id]] = all[1][id]; });
     html.lang = lang;
+    if (LANGS[lang].rtl) html.dir = 'rtl';
     walk(document.body, map);
     document.querySelectorAll('[placeholder], [aria-label]').forEach(function (el) {
       ['placeholder', 'aria-label'].forEach(function (a) {

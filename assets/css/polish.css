@@ -164,3 +164,16 @@ html:not([lang|="en"]) .hero-cta { white-space: normal; }
 
 /* Room at the foot of every page so the capsule never covers the company number */
 footer { padding-bottom: 64px !important; }
+
+/* ---- 8. Other writing systems (set by js/i18n.js) ---- */
+/* Brand lines stay in Orbitron; everything else falls through to the language's own font */
+html.lang-script body,
+html.lang-script body *:not(svg):not(.ias-name):not(.footer-brand-name) { font-family: var(--lang-font), sans-serif !important; }
+/* Wide letter spacing breaks Arabic joining and Indian and Asian text */
+html.lang-script body *:not(.ias-name):not(.footer-brand-name) { letter-spacing: 0 !important; }
+html[lang="ko"] body { word-break: keep-all; }
+/* Right to left: the logo and top bar stay as they are, the writing flows from the right */
+html[dir="rtl"] #ias-logo, html[dir="rtl"] nav { direction: ltr; }
+html[dir="rtl"] .ias-sub, html[dir="rtl"] nav li a { direction: rtl; }
+/* Even out headline lines so one character is not left on its own */
+html.lang-script h1, html.lang-script h2, html.lang-script .hero-headline { text-wrap: balance; }
