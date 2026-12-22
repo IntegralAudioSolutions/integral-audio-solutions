@@ -54,8 +54,11 @@
   var lang = detect();
   var html = document.documentElement;
 
-  /* The discreet capsule, bottom right */
+  /* The discreet capsule: top right of the home page, scrolls away with it.
+     The choice is remembered, so it applies on every page. */
   function capsule() {
+    var hero = document.querySelector('header.hero');
+    if (!hero) return;
     var box = document.createElement('label');
     box.className = 'lang-capsule';
     box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">' +
@@ -72,7 +75,7 @@
       location.replace(u.href);
       if (u.href === location.href) location.reload();
     });
-    document.body.appendChild(box);
+    hero.appendChild(box);
   }
 
   /* Walk the page the same way lang/en.json was made */

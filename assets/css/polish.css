@@ -141,7 +141,7 @@
 
 /* ---- 7. Language capsule (made by js/i18n.js) ---- */
 .lang-capsule {
-  position: fixed; right: 12px; bottom: 12px; z-index: 90;
+  position: absolute; right: 24px; top: 76px; z-index: 5;
   display: flex; align-items: center; gap: 6px;
   padding: 7px 12px; border-radius: 999px;
   border: 1px solid rgba(43, 228, 255, 0.35);
@@ -155,6 +155,7 @@
 .lang-capsule select {   /* invisible, covers the capsule so a tap opens the phone's own list */
   position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px;
 }
+@media (max-width: 768px) { .lang-capsule { right: 12px; top: 62px; } }
 html.i18n-wait body { visibility: hidden; }
 
 /* Other languages run longer than English, so let these wrap */
@@ -163,7 +164,6 @@ html:not([lang|="en"]) .hero-tagline,
 html:not([lang|="en"]) .hero-cta { white-space: normal; }
 
 /* Room at the foot of every page so the capsule never covers the company number */
-footer { padding-bottom: 64px !important; }
 
 /* ---- 8. Other writing systems (set by js/i18n.js) ---- */
 /* Brand lines stay in Orbitron; everything else falls through to the language's own font */
