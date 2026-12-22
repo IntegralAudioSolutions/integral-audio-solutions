@@ -17,7 +17,7 @@
    ===================================================== */
 (function () {
   'use strict';
-  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', 'pt-BR': 'Português (Brasil)', nl: 'Nederlands', sv: 'Svenska' };
+  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', 'pt-BR': 'Português (Brasil)', nl: 'Nederlands', sv: 'Svenska', fi: 'Suomi', pl: 'Polski', tr: 'Türkçe', uk: 'Українська' };
   var root = new URL('..', document.currentScript.src).href;   /* works from / and /pages/ */
 
   function match(tag) {
