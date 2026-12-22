@@ -138,3 +138,29 @@
   background: linear-gradient(90deg, transparent, rgba(43, 228, 255, 0.7), #2be4ff, rgba(43, 228, 255, 0.7), transparent);
   box-shadow: 0 0 5px rgba(43, 228, 255, 0.72), 0 0 12px rgba(43, 228, 255, 0.48);
 }
+
+/* ---- 7. Language capsule (made by js/i18n.js) ---- */
+.lang-capsule {
+  position: fixed; right: 12px; bottom: 12px; z-index: 90;
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 12px; border-radius: 999px;
+  border: 1px solid rgba(43, 228, 255, 0.35);
+  background: rgba(10, 14, 20, 0.85);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  color: #e2e8f0; font: 600 10px 'Orbitron', 'Courier New', monospace; letter-spacing: 2px;
+  cursor: pointer; opacity: 0.85;
+}
+.lang-capsule:hover, .lang-capsule:focus-within { opacity: 1; box-shadow: 0 0 12px rgba(43, 228, 255, 0.45); }
+.lang-capsule svg { width: 14px; height: 14px; color: var(--cyan); }
+.lang-capsule select {   /* invisible, covers the capsule so a tap opens the phone's own list */
+  position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px;
+}
+html.i18n-wait body { visibility: hidden; }
+
+/* Other languages run longer than English, so let these wrap */
+html:not([lang|="en"]) .nav-links { flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+html:not([lang|="en"]) .hero-tagline,
+html:not([lang|="en"]) .hero-cta { white-space: normal; }
+
+/* Room at the foot of every page so the capsule never covers the company number */
+footer { padding-bottom: 64px !important; }
