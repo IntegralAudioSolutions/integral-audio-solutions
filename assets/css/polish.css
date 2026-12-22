@@ -1,0 +1,87 @@
+/* =====================================================
+   POLISH: loaded last on every page, so these rules win
+   over the <style> block inside each HTML file.
+   1. Neon glow on cyan text (matched to ASAPSFX)
+   2. Bigger, brighter sub-headings
+   3. Phones: less empty space, icons beside headings,
+      footer page links in one row
+   ===================================================== */
+
+:root {
+  --cyan: #2be4ff;   /* the ASAPSFX cyan */
+  --neon: 0 0 5px rgba(43, 228, 255, 0.9), 0 0 12px rgba(43, 228, 255, 0.6);
+}
+
+/* ---- 1. Neon glow ---- */
+.hero-tagline, .hero-headline span, .page-title span,
+.section-label, .page-label, .clients-label, .cta-label,
+.footer-heading, .stat-number, .feature-tag, .detail-label,
+.info-label, .field-label,
+.hero-cta, .btn-cta, .btn-submit, .filter-btn.active {
+  text-shadow: var(--neon);
+}
+.hero-tagline { opacity: 1; }
+
+/* Buttons fill with cyan on hover, so drop the glow on their dark text */
+.hero-cta:hover, .btn-cta:hover, .btn-submit:hover { text-shadow: none; }
+
+/* A matching soft glow around the outlined buttons */
+.hero-cta, .btn-cta, .btn-submit {
+  box-shadow: 0 0 0 1px rgba(43, 228, 255, 0.25), 0 0 14px rgba(43, 228, 255, 0.35);
+}
+
+/* ---- 2. Sub-headings ---- */
+.section-label, .ethos-left .section-label { font-size: 15px; font-weight: 600; opacity: 1; }
+.page-label, .clients-label, .cta-label    { font-size: 13px; font-weight: 600; opacity: 1; }
+.footer-heading                            { font-size: 12px; font-weight: 600; opacity: 1; }
+
+/* ---- 3. Phones ---- */
+@media (max-width: 768px) {
+  /* Home page spacing */
+  .hero { min-height: 0; padding-top: 60px; padding-bottom: 32px; }
+  .about-band #about { padding-top: 32px; padding-bottom: 8px; }
+  .about-grid { gap: 24px; }
+  .about-stats-wrap { margin-top: 16px; padding-bottom: 32px; }
+  .stat { padding: 20px 12px; }
+  .services-inner { padding-top: 32px; padding-bottom: 32px; }
+  .cta-band { padding-top: 36px; padding-bottom: 36px; }
+  .section-label { margin-bottom: 12px; }
+  .section-divider { margin-bottom: 24px; }
+
+  /* Other pages */
+  .page-wrap { padding-top: 88px; padding-bottom: 32px; }
+  .process-section { padding-top: 32px; margin-bottom: 32px; }
+  .cta-band.cta-band { margin-top: 32px; }
+
+  /* Enquiry button on one line */
+  .hero-cta { padding: 16px 20px; letter-spacing: 3px; white-space: nowrap; }
+
+  /* Service boxes: icon and heading share a line, text runs underneath */
+  .service-card {
+    display: grid;
+    grid-template-columns: 34px 1fr;
+    column-gap: 14px;
+    align-content: start;
+    padding: 24px 20px;
+  }
+  .service-card > .service-icon  { margin: 0; align-self: center; }
+  .service-card > .service-title { margin: 0; align-self: center; }
+  .service-card > .service-desc,
+  .service-card > .service-body  { grid-column: 1 / -1; margin-top: 14px; }
+
+  /* Footer: "Pages" and its four links on one line */
+  footer.site-footer { padding-top: 32px; }
+  .footer-inner { row-gap: 20px; }
+  .footer-inner > div:nth-child(2) {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;               /* very narrow phones drop to a second line */
+    align-items: center;
+    column-gap: 14px;
+  }
+  .footer-inner > div:nth-child(2) .footer-heading { margin: 0; letter-spacing: 3px; }
+  .footer-inner > div:nth-child(2) .footer-links   { flex-direction: row; gap: 12px; }
+  .footer-links a { display: inline-block; padding: 8px 0; }   /* easier to tap */
+  .footer-heading { margin-bottom: 10px; }
+  .footer-legal { margin-top: 20px; }
+}
