@@ -5,6 +5,10 @@
    2. Bigger, brighter sub-headings
    3. Phones: less empty space, icons beside headings,
       footer page links in one row
+
+   When you change this file, raise the number after
+   "polish.css?v=" in all five pages, so phones fetch the
+   new copy instead of an old saved one.
    ===================================================== */
 
 :root {
@@ -99,7 +103,7 @@
 
 /* ---- 5. Phones: second space pass ---- */
 @media (max-width: 768px) {
-  .enquiry-wrap { padding: 16px 20px 8px; }
+  .enquiry-wrap { padding: 24px 20px 12px; }
   .hero { padding-top: 52px; padding-bottom: 20px; }
   #ias-logo { padding-top: 12px; padding-bottom: 4px; }
   .hero-copy { margin-top: 10px; }
@@ -120,4 +124,17 @@
 @media (max-width: 370px) {
   .nav-links { gap: 9px; }
   .nav-links a { font-size: 10px; }
+}
+
+/* ---- 6. Headline glow and logo glow share one setting (80% of --neon) ---- */
+.hero-headline span {
+  text-shadow: 0 0 5px rgba(43, 228, 255, 0.72), 0 0 12px rgba(43, 228, 255, 0.48);
+}
+#ias-canvas {
+  filter: drop-shadow(0 0 5px rgba(43, 228, 255, 0.72))
+          drop-shadow(0 0 12px rgba(43, 228, 255, 0.48));
+}
+.ias-rule {
+  background: linear-gradient(90deg, transparent, rgba(43, 228, 255, 0.7), #2be4ff, rgba(43, 228, 255, 0.7), transparent);
+  box-shadow: 0 0 5px rgba(43, 228, 255, 0.72), 0 0 12px rgba(43, 228, 255, 0.48);
 }

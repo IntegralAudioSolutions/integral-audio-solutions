@@ -1195,7 +1195,7 @@
   <!-- Torn-paper shape for the About tear (kept separate and cached) -->
   <link rel="stylesheet" href="assets/css/tear-c4s2.css">
   <!-- Shared finishing touches: keep this last -->
-  <link rel="stylesheet" href="assets/css/polish.css">
+  <link rel="stylesheet" href="assets/css/polish.css?v=3">
 </head>
 
 <body>
@@ -1730,7 +1730,7 @@
         const mx = (prev.x + cur.x) / 2;
         ctx.quadraticCurveTo(prev.x, prev.y, mx, (prev.y + cur.y) / 2);
       }
-      ctx.strokeStyle = '#00d4ff';
+      ctx.strokeStyle = '#2be4ff';
       ctx.lineWidth   = 2;
       ctx.shadowColor = 'rgba(0,212,255,0.55)';
       ctx.shadowBlur  = 7;
