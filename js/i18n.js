@@ -17,7 +17,7 @@
    ===================================================== */
 (function () {
   'use strict';
-  var LANGS = { en: 'English', fr: 'Français' };
+  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano' };
   var root = new URL('..', document.currentScript.src).href;   /* works from / and /pages/ */
 
   function match(tag) {
