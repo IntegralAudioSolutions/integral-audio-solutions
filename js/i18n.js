@@ -17,11 +17,12 @@
    ===================================================== */
 (function () {
   'use strict';
-  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano' };
+  var LANGS = { en: 'English', de: 'Deutsch', fr: 'Français', es: 'Español', it: 'Italiano', 'pt-BR': 'Português (Brasil)', nl: 'Nederlands', sv: 'Svenska' };
   var root = new URL('..', document.currentScript.src).href;   /* works from / and /pages/ */
 
   function match(tag) {
     var base = String(tag || '').toLowerCase().split('-')[0];
+    if (base === 'pt') base = 'pt-BR';
     return LANGS[base] ? base : null;
   }
   function saved() { try { return localStorage.getItem('iasLang'); } catch (e) { return null; } }
