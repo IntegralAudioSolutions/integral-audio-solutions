@@ -156,6 +156,16 @@
   position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; font-size: 16px;
 }
 @media (max-width: 768px) { .lang-capsule { right: 12px; top: 62px; } }
+.page-header { position: relative; }
+.page-header .lang-capsule { right: 0; top: -8px; }
+html[dir="rtl"] .page-header .lang-capsule { right: auto; left: 0; }   /* the page title sits on the right there */
+/* Projects page header reaches past the page margins, so bring the capsule back in line */
+.page-header .lang-capsule:is(.page-header-inner ~ *) { right: 24px; }
+html[dir="rtl"] .page-header .lang-capsule:is(.page-header-inner ~ *) { right: auto; left: 24px; }
+@media (max-width: 600px) {
+  .page-header .lang-capsule:is(.page-header-inner ~ *) { right: 12px; }
+  html[dir="rtl"] .page-header .lang-capsule:is(.page-header-inner ~ *) { right: auto; left: 12px; }
+}
 html.i18n-wait body { visibility: hidden; }
 
 /* Other languages run longer than English, so let these wrap */
